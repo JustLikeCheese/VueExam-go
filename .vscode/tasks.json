@@ -1,0 +1,26 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "generate-swagger",
+            "type": "shell",
+            "command": "swag",
+            "args": [
+                "init",
+                "-g",
+                "src/main.go",
+                "-o",
+                "docs"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "never",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": false
+            }
+        }
+    ]
+}
