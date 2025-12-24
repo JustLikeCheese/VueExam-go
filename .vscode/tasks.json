@@ -10,7 +10,7 @@
                 "-g",
                 "src/main.go",
                 "-o",
-                "docs"
+                "src/docs"
             ],
             "problemMatcher": [],
             "presentation": {
