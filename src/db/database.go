@@ -29,6 +29,20 @@ func InitDatabase() {
 		log.Fatalf("Cannot ping mysql server: %s", err)
 	}
 	log.Printf("Database connected successfully")
+
+	_, err = Database.Exec(`
+	CREATE TABLE IF NOT EXISTS users (
+		id BIGINT AUTO_INCREMENT PRIMARY KEY,
+		name VARCHAR(32) NOT NULL,
+		password VARCHAR(32),
+		group_id BIGINT DEFAULT 0,
+		idcard VARCHAR(18),
+		phone VARCHAR(11),
+		status TINYINT
+	);`)
+	if err != nil {
+		log.Fatalf("Cannot create users table: %s", err)
+	}
 }
 
 func CloseDatabase() {

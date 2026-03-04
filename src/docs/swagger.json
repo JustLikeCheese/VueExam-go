@@ -1,11 +1,14 @@
 {
     "swagger": "2.0",
     "info": {
+        "description": "VueExam 后端 API 服务",
         "title": "VueExam API",
-        "contact": {},
+        "contact": {
+            "name": "API Support",
+            "email": "854675824@qq.com"
+        },
         "version": "1.0"
     },
-    "host": "localhost:8080",
     "basePath": "/api/",
     "paths": {
         "/register": {
@@ -34,12 +37,9 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "{\"status\":\"success\"}",
+                        "description": "失败响应",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
-                            }
+                            "$ref": "#/definitions/api.Response"
                         }
                     }
                 }
@@ -58,6 +58,17 @@
                     "type": "string"
                 },
                 "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.Response": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
                     "type": "string"
                 }
             }
